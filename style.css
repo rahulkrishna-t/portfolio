@@ -1,0 +1,285 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* HEADER */
+header {
+    background: #4b6cb7;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+.logo {
+    font-size: 22px;
+}
+
+/* NAV */
+.nav-menu {
+    display: flex;
+    gap: 20px;
+}
+
+.nav-menu a {
+    color: white;
+    text-decoration: none;
+    position: relative;
+    padding: 5px 0;
+    transition: 0.3s;
+}
+
+.nav-menu a:hover {
+    color: #ffd700;
+}
+
+/* MENU ICON */
+.menu-icon {
+    display: none;
+    font-size: 24px;
+    cursor: pointer;
+}
+
+.menu-icon .open {
+    display: inline;
+}
+
+.menu-icon .close {
+    display: none;
+}
+
+#menu-toggle:checked+.menu-icon .open {
+    display: none;
+}
+
+#menu-toggle:checked+.menu-icon .close {
+    display: inline;
+}
+
+/* HIDE CHECKBOX */
+#menu-toggle {
+    display: none;
+}
+
+/* HERO */
+.hero {
+    text-align: center;
+    padding: 80px 20px;
+    background: linear-gradient(to right, #4b6cb7, #182848);
+    color: white;
+}
+
+.profile-img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+    border: 4px solid white;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.profile-img:hover {
+    transform: scale(1.05);
+    transition: 0.3s;
+}
+
+.hero h1 {
+    font-size: 36px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.hero p {
+    font-size: 16px;
+    color: #d1d5db;
+    margin-top: 8px;
+}
+
+/* SECTIONS */
+section {
+    padding: 60px 20px;
+    text-align: center;
+}
+
+section h2 {
+    margin-bottom: 30px;
+    font-size: 30px;
+    font-weight: bold;
+    color: #2c3e50;
+    position: relative;
+    display: inline-block;
+}
+
+section h2::after {
+    content: "";
+    width: 60%;
+    height: 3px;
+    background: #ffd700;
+    position: absolute;
+    left: 20%;
+    bottom: -8px;
+}
+
+/* CARDS */
+.cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin-top: 20px;
+    margin-bottom: 8px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    width: 260px;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.card:hover {
+    background: #4b6cb7;
+    color: white;
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover h3,
+.card:hover p,
+.card:hover strong {
+    color: white;
+}
+
+/* BIG CARDS */
+#internship .card,
+#project .card {
+    width: 450px;
+    padding: 25px;
+}
+
+#internship .card h3 {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.project-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+/* CONTACT */
+.contact-section {
+    background: linear-gradient(to bottom, #eef2ff, #c7d2fe);
+}
+
+.contact-section p {
+    margin-top: 15px;
+}
+
+.contact-box {
+    max-width: 400px;
+    margin: auto;
+}
+
+.contact-box input,
+.contact-box textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 10px 0;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+}
+
+.contact-box button {
+    width: 100%;
+    padding: 12px;
+    background: #4b6cb7;
+    color: white;
+    border: none;
+    border-radius: 8px;
+}
+
+/* TABLET */
+@media(max-width:992px) {
+
+    .card {
+        width: 220px;
+    }
+
+    #internship .card,
+    #project .card {
+        width: 300px;
+    }
+
+}
+
+/* MOBILE */
+@media(max-width:768px) {
+
+    .menu-icon {
+        display: block;
+        color: white;
+    }
+
+    .nav-menu {
+        display: none;
+        flex-direction: column;
+        position: absolute;
+        top: 60px;
+        right: 0;
+        background: white;
+        width: 200px;
+        padding: 15px;
+    }
+
+    .nav-menu a {
+        color: black;
+        padding: 10px;
+    }
+
+    /* TOGGLE MENU */
+    #menu-toggle:checked~.nav-menu {
+        display: flex;
+    }
+}
+
+/* SMALL MOBILE */
+@media(max-width:600px) {
+
+    .hero h1 {
+        font-size: 24px;
+    }
+
+    .hero p {
+        font-size: 14px;
+    }
+
+    .card {
+        width: 90%;
+    }
+
+    #internship .card,
+    #project .card {
+        width: 95%;
+    }
+
+    section {
+        padding: 40px 15px;
+    }
+
+}
